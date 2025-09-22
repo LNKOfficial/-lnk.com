@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LNK Official — Smart Hub + LNK AI Support</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#0b1020;
+    --bg2:#0e162b;
+    --txt:#e5e7eb;
+    --muted:#9aa3b2;
+
+    --accent1:#7c3aed;   /* purple */
+    --accent2:#22d3ee;   /* cyan */
+    --accent3:#f59e0b;   /* amber */
+    --accent4:#10b981;   /* emerald */
+
+    --glass: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.18);
+    --shadow: 0 18px 40px rgba(0,0,0,0.35);
+  }
+
+  *{ box-sizing:border-box }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    font-family: 'Inter', 'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color:var(--txt);
+    background:
+      radial-gradient(1200px 800px at 10% 10%, rgba(124,58,237,0.22), transparent 55%),
+      radial-gradient(900px 700px at 90% 15%, rgba(34,211,238,0.22), transparent 55%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+    overflow-x:hidden;
+    min-height: 100vh;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* Responsive design for Google Sites */
+  @media screen and (max-width: 1920px) {
+    body { font-size: 16px; }
+  }
+  @media screen and (max-width: 1440px) {
+    body { font-size: 15px; }
+  }
+  @media screen and (max-width: 1024px) {
+    body { font-size: 14px; }
+  }
+  @media screen and (max-width: 768px) {
+    body { font-size: 13px; }
+  }
+  @media screen and (max-width: 480px) {
+    body { font-size: 12px; }
+  }
+
+  /* Corner title */
+  .corner-title{
+    position: fixed;
+    top: 12px; 
+    left: 12px;
+    z-index: 50;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 6px 28px rgba(0,0,0,0.35);
+    font-size: clamp(14px, 3.5vw, 26px);
+    font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  }
+
+  /* Main wrap */
+  .wrap{
+    max-width: min(1100px, 95vw);
+    margin: 70px auto 120px;
+    padding: 0 clamp(12px, 3vw, 20px);
+    width: 100%;
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 768px) {
+    .wrap {
+      margin: 60px auto 100px;
+      padding: 0 12px;
+    }
+    .corner-title {
+      top: 10px;
+      left: 10px;
+      font-size: clamp(13px, 4vw, 18px);
+    }
+  }
+
+  /* Card styling */
+  .card{
+    border:1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: clamp(16px, 3vw, 24px);
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Social buttons */
+  .social-row{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 600px) {
+    .social-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
+  .btn-3d{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding: clamp(12px, 2.5vw, 16px) clamp(14px, 3vw, 20px);
+    border-radius:14px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    letter-spacing:0.2px;
+    transform: translateY(0);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    box-shadow: 0 12px 22px rgba(0,0,0,0.28);
+    border:1px solid rgba(255,255,255,0.18);
+    overflow:hidden; 
+    isolation:isolate;
+    min-height: clamp(48px, 8vw, 60px);
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(13px, 2.8vw, 16px);
+  }
+
+  .btn-3d .icon{
+    width: clamp(28px, 6vw, 36px); 
+    height: clamp(28px, 6vw, 36px); 
+    border-radius:10px;
+    display:grid; 
+    place-items:center;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(2px);
+    flex: 0 0 auto;
+    font-size: clamp(14px, 3vw, 18px);
+  }
+
+  .btn-3d:hover{ 
+    transform: translateY(-3px); 
+    box-shadow: 0 18px 28px rgba(0,0,0,0.35); 
+    filter: saturate(1.1); 
+  }
+  .btn-3d:active{ transform: translateY(-1px); }
+
+  /* Touch devices */
+  @media (hover: none) {
+    .btn-3d:hover {
+      transform: translateY(0);
+      box-shadow: 0 12px 22px rgba(0,0,0,0.28);
+    }
+    .btn-3d:active {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Sheen effect */
+  .btn-3d::after{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(150px 60px at var(--mx, -20%) -40%, rgba(255,255,255,0.35), transparent 60%);
+    mix-blend-mode: screen; pointer-events:none; transition: .2s;
+  }
+
+  .yt{ background: linear-gradient(135deg, #ef4444, #fb7185); }
+  .fb{ background: linear-gradient(135deg, #2563eb, #3b82f6); }
+  .wa{ background: linear-gradient(135deg, #10b981, #22d3ee); }
+  .dl{ background: linear-gradient(135deg, #f59e0b, #f97316); }
+
+  /* Description section */
+  .desc{
+    margin-top: 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: clamp(14px, 3vw, 20px);
+  }
+
+  .desc-box, .contact-box{
+    background: var(--glass);
+    border:1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(16px, 3.5vw, 22px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.32);
+    width: 100%;
+  }
+
+  .desc-box h3, .contact-box h3{ 
+    margin: 0 0 10px; 
+    font-size: clamp(16px, 3.5vw, 20px);
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  .desc-box p, .contact-box p{ 
+    margin:0; 
+    color:var(--muted); 
+    line-height: 1.5;
+    font-size: clamp(13px, 2.8vw, 15px);
+  }
+
+  /* Contact Form */
+  .contact-form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .form-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  .contact-input, .contact-select {
+    width: 100%;
+    padding: clamp(10px, 2.5vw, 14px);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.06);
+    color: var(--txt);
+    outline: none;
+    font-family: inherit;
+    font-size: clamp(12px, 2.8vw, 14px);
+    transition: all 0.2s ease;
+    min-height: clamp(40px, 8vw, 48px);
+  }
+
+  .contact-input:focus, .contact-select:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.1);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .contact-select {
+    cursor: pointer;
+  }
+
+  .contact-select option {
+    background: var(--bg2);
+    color: var(--txt);
+  }
+
+  .contact-actions{
+    display:flex; 
+    gap:10px; 
+    flex-wrap:wrap; 
+    margin-top:12px;
+  }
+
+  @media (max-width: 480px) {
+    .contact-actions {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  .primary, .ghost{
+    border-radius:12px; 
+    padding: clamp(8px, 2.5vw, 12px) clamp(12px, 3vw, 18px); 
+    cursor:pointer; 
+    font-weight:700;
+    font-size: clamp(12px, 2.8vw, 14px);
+    min-height: clamp(40px, 8vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .primary{
+    background: linear-gradient(135deg, var(--accent2), var(--accent1));
+    color: #fff; 
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    flex: 1;
+  }
+
+  .ghost{
+    background: transparent; 
+    color: #d1d5db; 
+    flex: 1;
+  }
+
+  .primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+  }
+
+  .ghost:hover {
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-1px);
+  }
+
+  .contact-box textarea{
+    width:100%; 
+    min-height: clamp(80px, 15vw, 100px); 
+    resize:vertical;
+    border-radius:12px; 
+    padding: clamp(10px, 2.5vw, 14px); 
+    border:1px solid var(--border);
+    background: rgba(255,255,255,0.06); 
+    color: var(--txt); 
+    outline:none;
+    font-family: inherit;
+    font-size: clamp(12px, 2.8vw, 14px);
+    line-height: 1.4;
+    transition: all 0.2s ease;
+  }
+
+  .contact-box textarea:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.1);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* Character counter */
+  .char-counter {
+    font-size: clamp(10px, 2.2vw, 12px);
+    color: var(--muted);
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  /* Success message */
+  .success-msg {
+    background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(16,185,129,0.05));
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 10px;
+    padding: 12px;
+    color: #10b981;
+    font-size: clamp(12px, 2.5vw, 14px);
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+
+  .success-msg.show {
+    display: flex;
+    animation: slideInSuccess 0.4s ease;
+  }
+
+  @keyframes slideInSuccess {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating AI button */
+  .fab{
+    position:fixed; 
+    right: clamp(12px, 3vw, 20px); 
+    bottom: clamp(12px, 3vw, 20px); 
+    z-index:60;
+    width: clamp(48px, 10vw, 60px); 
+    height: clamp(48px, 10vw, 60px); 
+    border-radius:16px; 
+    border:1px solid var(--border);
+    display:grid; 
+    place-items:center; 
+    cursor:pointer;
+    background: conic-gradient(from 180deg, var(--accent1), var(--accent2), var(--accent3), var(--accent1));
+    box-shadow: 0 18px 32px rgba(0,0,0,0.4);
+    color:white; 
+    font-size: clamp(16px, 4vw, 22px);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+
+  .fab:hover{ 
+    transform: translateY(-3px) rotate(1deg); 
+    box-shadow: 0 24px 42px rgba(0,0,0,0.5); 
+    filter: saturate(1.2); 
+  }
+
+  /* Chat panel */
+  .chat{
+    position: fixed; 
+    inset: 0; 
+    z-index: 100;
+    display:none; 
+    flex-direction:column;
+    background:
+      radial-gradient(1200px 800px at 10% 10%, rgba(124,58,237,0.20), transparent 55%),
+      radial-gradient(900px 700px at 90% 15%, rgba(34,211,238,0.18), transparent 55%),
+      linear-gradient(180deg, #0c1224 0%, #0a0f1f 60%, #090d1a 100%);
+  }
+  .chat.open{ display:flex; }
+
+  .chat-head{
+    padding: clamp(10px, 2.5vw, 16px); 
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+    background: linear-gradient(90deg, rgba(124,58,237,0.22), rgba(34,211,238,0.22));
+    min-height: clamp(48px, 10vw, 60px);
+  }
+
+  .chat-title{ 
+    display:flex; 
+    align-items:center; 
+    gap:8px; 
+    font-weight:700; 
+    letter-spacing:0.3px;
+    font-size: clamp(14px, 3.2vw, 18px);
+  }
+
+  .badge{ 
+    font-size: clamp(9px, 2vw, 11px); 
+    color:#cbd5e1; 
+    background:#1f2937; 
+    padding:4px 8px; 
+    border-radius:999px; 
+    border:1px solid var(--border);
+    display: none;
+  }
+
+  @media (min-width: 600px) {
+    .badge {
+      display: inline-block;
+    }
+  }
+
+  #closeChat {
+    background:transparent;
+    border:none;
+    color:#e5e7eb;
+    font-size: clamp(16px, 3.5vw, 20px);
+    cursor:pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+  }
+
+  #closeChat:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  .chat-body{
+    flex:1; 
+    overflow:auto; 
+    padding: clamp(10px, 2.5vw, 15px); 
+    display:flex; 
+    flex-direction:column; 
+    gap:8px;
+    max-height: calc(100vh - 120px);
+  }
+
+  .msg{
+    max-width: clamp(280px, 85%, 450px); 
+    padding: clamp(8px, 2.5vw, 12px) clamp(10px, 3vw, 15px); 
+    border-radius:12px; 
+    line-height:1.5; 
+    font-size: clamp(12px, 2.8vw, 14px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+    border:1px solid rgba(255,255,255,0.12);
+    position:relative; 
+    white-space:pre-wrap;
+    word-wrap: break-word;
+    animation: slideInMsg 0.3s ease forwards;
+  }
+
+  .ai{ 
+    align-self:flex-start; 
+    background: rgba(124,58,237,0.14);
+    border-left: 3px solid var(--accent1);
+  }
+  .me{ 
+    align-self:flex-end; 
+    background: rgba(34,211,238,0.14);
+    border-right: 3px solid var(--accent2);
+  }
+
+  /* Enhanced AI message styling */
+  .msg.ai .msg-content strong,
+  .msg.ai .msg-content b {
+    color: #ffffff;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(124,58,237,0.6);
+    background: linear-gradient(45deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .msg.ai .msg-content em,
+  .msg.ai .msg-content i {
+    color: var(--accent3);
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .chat-input{
+    display:flex; 
+    gap:8px; 
+    padding: clamp(8px, 2vw, 12px); 
+    border-top:1px solid var(--border);
+    background: rgba(0,0,0,0.25);
+  }
+
+  .chat-input input{
+    flex:1; 
+    padding: clamp(10px, 2.5vw, 14px); 
+    border-radius:12px; 
+    border:1px solid var(--border);
+    background: rgba(255,255,255,0.06); 
+    color:var(--txt); 
+    outline:none;
+    font-size: clamp(12px, 2.8vw, 14px);
+    min-height: clamp(40px, 8vw, 48px);
+  }
+
+  .chat-input button{
+    padding: clamp(10px, 2.5vw, 14px); 
+    border-radius:12px; 
+    border:1px solid var(--border);
+    background: linear-gradient(135deg, var(--accent2), var(--accent1)); 
+    color:white; 
+    cursor:pointer;
+    font-weight:700;
+    min-width: clamp(40px, 8vw, 48px);
+    transition: all 0.2s ease;
+  }
+
+  .chat-input button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+
+  @keyframes slideInMsg {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Enhanced typing indicator */
+  .ai-typing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  .typing-indicator {
+    display: flex;
+    gap: 3px;
+  }
+
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent1);
+    animation: typingBounce 1.4s ease-in-out infinite both;
+  }
+
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  .typing-dot:nth-child(3) { animation-delay: 0; }
+
+  @keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+    40% { transform: scale(1.2); opacity: 1; }
+  }
+
+  /* Animation */
+  .floaty{ 
+    animation: floaty 6s ease-in-out infinite; 
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floaty {
+      animation: none;
+    }
+  }
+
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-4px); }
+  }
+
+  /* Notification system */
+  .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 200;
+    max-width: min(350px, 90vw);
+    padding: 16px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    transform: translateX(400px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-weight: 500;
+    font-size: clamp(12px, 2.5vw, 14px);
+  }
+
+  .notification.show {
+    transform: translateX(0);
+  }
+
+  .notification.success {
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05));
+    border-color: rgba(16,185,129,0.4);
+    color: #10b981;
+  }
+
+  .notification.error {
+    background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05));
+    border-color: rgba(239,68,68,0.4);
+    color: #ef4444;
+  }
+
+  .notification.info {
+    background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05));
+    border-color: rgba(59,130,246,0.4);
+    color: #3b82f6;
+  }
+
+  @media (max-width: 768px) {
+    .notification {
+      right: 10px;
+      left: 10px;
+      max-width: none;
+      transform: translateY(-100px);
+    }
+    .notification.show {
+      transform: translateY(0);
+    }
+  }
+
+  /* Loading spinner */
+  .smart-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .smart-loading .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Responsive fixes */
+  @media (max-width: 320px) {
+    .wrap {
+      padding: 0 8px;
+      margin: 50px auto 70px;
+    }
+    
+    .card {
+      padding: 12px;
+      border-radius: 12px;
+    }
+    
+    .btn-3d {
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 12px;
+    }
+    
+    .corner-title {
+      font-size: 14px;
+    }
+  }
+
+  /* Focus styles for accessibility */
+  button:focus,
+  input:focus,
+  textarea:focus,
+  a:focus {
+    outline: 2px solid var(--accent2);
+    outline-offset: 2px;
+  }
+
+  /* Print styles */
+  @media print {
+    .fab, .chat, .notification {
+      display: none !important;
+    }
+    
+    .wrap {
+      margin: 0;
+      padding: 20px;
+    }
+    
+    * {
+      background: white !important;
+      color: black !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Corner title -->
+<div class="corner-title">LNK Official</div>
+
+<div class="wrap">
+  <!-- Social buttons -->
+  <section class="card" aria-label="Social links">
+    <div class="social-row">
+      <a class="btn-3d yt" href="https://youtube.com/@lnk_team?si=R-hWTt6fuXVt_d72" target="_blank" rel="noopener">
+        <span class="icon"><i class="fa-brands fa-youtube"></i></span>
+        <span>YouTube</span>
+      </a>
+
+      <a class="btn-3d fb" href="https://www.facebook.com/share/16u2pcmQ7o/" target="_blank" rel="noopener">
+        <span class="icon"><i class="fa-brands fa-facebook-f"></i></span>
+        <span>Facebook</span>
+      </a>
+
+      <a class="btn-3d wa" href="https://whatsapp.com/channel/0029Vb66d3XHFxP8qC1tD113" target="_blank" rel="noopener">
+        <span class="icon"><i class="fa-brands fa-whatsapp"></i></span>
+        <span>WhatsApp</span>
+      </a>
+
+      <a class="btn-3d dl" href="https://drive.google.com/file/d/1-Oud6xg49oZAdigIDoyoB5cPT7buBQWU/view" target="_blank" rel="noopener">
+        <span class="icon"><i class="fa-solid fa-download"></i></span>
+        <span>Download App</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Description + Contact -->
+  <section class="desc" aria-label="About and contact">
+    <div class="desc-box">
+      <h3>About LNK Official</h3>
+      <p>LNK Official, founded in 2021 by Lakindu Nimsara, is a growing digital innovation brand focused on technology and creative solutions. Under his leadership, the platform introduced the LNK AI App, designed to deliver smart, user-friendly AI experiences.</p>
+    </div>
+
+    <div class="contact-box">
+      <h3>Contact Us</h3>
+      <p>Get in touch with LNK Official. We'll respond within 24 hours!</p>
+      
+      <div class="contact-form-container">
+        <div class="form-row">
+          <input type="text" id="contactName" class="contact-input" placeholder="Your Name" required>
+          <input type="email" id="contactEmail" class="contact-input" placeholder="Your Email" required autocomplete="email">
+        </div>
+        
+        <select id="contactSubject" class="contact-select">
+          <option value="">Select Subject</option>
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="LNK AI App Support">LNK AI App Support</option>
+          <option value="Business Partnership">Business Partnership</option>
+          <option value="Technical Support">Technical Support</option>
+          <option value="Feedback">Feedback</option>
+          <option value="Other">Other</option>
+        </select>
+        
+        <textarea id="contactMsg" placeholder="Type your message to LNK Official..." required maxlength="500"></textarea>
+        <div class="char-counter">
+          <span id="charCount">0</span>/500 characters
+        </div>
+        
+        <div class="success-msg" id="successMsg">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="successText">Message sent successfully!</span>
+        </div>
+      </div>
+      
+      <div class="contact-actions">
+        <button class="primary" onclick="sendMail()">
+          <i class="fa-solid fa-paper-plane"></i>
+          Send Email
+        </button>
+        <button class="ghost" onclick="clearForm()">
+          <i class="fa-solid fa-eraser"></i>
+          Clear Form
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Floating AI button -->
+<button class="fab floaty" id="openAI" aria-label="Open LNK AI Support">
+  <i class="fa-solid fa-robot"></i>
+</button>
+
+<!-- Full-screen AI chat -->
+<section class="chat" id="chatPanel" aria-live="polite">
+  <header class="chat-head">
+    <div class="chat-title">
+      <i class="fa-solid fa-robot"></i>
+      <span>LNK AI Support</span>
+      <span class="badge">Powered by LNK AI</span>
+    </div>
+    <button aria-label="Close chat" id="closeChat">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </header>
+
+  <div class="chat-body" id="messages">
+    <div class="msg ai">
+      <div class="msg-content">
+        Hi! I'm **LNK AI Support**. Ask me anything about *LNK Official* services. Press Enter to send your message.
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input id="userInput" type="text" placeholder="Type your message..." />
+    <button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</section>
+
+<script>
+  // Global variables
+  let isFormSubmitting = false;
+
+  // Enhanced notification system
+  function showNotification(message, type = 'info', duration = 5000) {
+    // Remove existing notifications
+    document.querySelectorAll('.notification').forEach(n => n.remove());
+    
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    
+    const icons = {
+      success: 'fa-circle-check',
+      error: 'fa-circle-xmark', 
+      info: 'fa-info-circle'
+    };
+    
+    notification.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i class="fa-solid ${icons[type]}" style="font-size: 18px;"></i>
+        <div style="flex: 1; font-size: 14px; line-height: 1.4;">${message}</div>
+        <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer; font-size: 16px; opacity: 0.7; padding: 4px;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Show notification
+    setTimeout(() => notification.classList.add('show'), 100);
+    
+    // Auto remove
+    setTimeout(() => {
+      notification.classList.remove('show');
+      setTimeout(() => notification.remove(), 400);
+    }, duration);
+  }
+
+  // Enhanced progress indicator
+  function showProgress() {
+    const progressContainer = document.createElement('div');
+    progressContainer.style.cssText = `
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px; 
+      background: rgba(0,0,0,0.1); z-index: 150; opacity: 0; 
+      transition: opacity 0.3s;
+    `;
+    progressContainer.innerHTML = `
+      <div style="height: 100%; background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3)); 
+      width: 0%; transition: width 0.3s ease; position: relative; overflow: hidden;">
+        <div style="content: ''; position: absolute; inset: 0; 
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); 
+        transform: translateX(-100%); animation: progressShine 2s infinite;"></div>
+      </div>
+    `;
+    
+    document.body.appendChild(progressContainer);
+    
+    setTimeout(() => progressContainer.style.opacity = '1', 10);
+    
+    const progressBar = progressContainer.querySelector('div');
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += Math.random() * 30;
+      if (progress > 90) progress = 90;
+      progressBar.style.width = progress + '%';
+    }, 200);
+    
+    return () => {
+      progress = 100;
+      progressBar.style.width = '100%';
+      clearInterval(interval);
+      setTimeout(() => {
+        progressContainer.style.opacity = '0';
+        setTimeout(() => progressContainer.remove(), 300);
+      }, 500);
+    };
+  }
+
+  // Fixed Email sending function
+  function sendMail() {
+    if (isFormSubmitting) return;
+    
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const subject = document.getElementById('contactSubject').value;
+    const message = document.getElementById('contactMsg').value.trim();
+    
+    // Validation
+    if (!name) {
+      showNotification('Please enter your name', 'error');
+      document.getElementById('contactName').focus();
+      return;
+    }
+    
+    if (!email) {
+      showNotification('Please enter your email address', 'error');
+      document.getElementById('contactEmail').focus();
+      return;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showNotification('Please enter a valid email address', 'error');
+      document.getElementById('contactEmail').focus();
+      return;
+    }
+    
+    if (!message) {
+      showNotification('Please enter your message', 'error');
+      document.getElementById('contactMsg').focus();
+      return;
+    }
+    
+    isFormSubmitting = true;
+    
+    // Show progress
+    const hideProgress = showProgress();
+    
+    // Create email content
+    const emailSubject = subject ? `${subject} - Message from ${name}` : `Message from ${name}`;
+    const emailBody = `Name: ${name}
+Email: ${email}
+Subject: ${subject || 'General Inquiry'}
+
+Message:
+${message}
+
+---
+Sent from LNK Official Website`;
+    
+    try {
+      // Use mailto - most reliable method
+      const mailtoUrl = `mailto:lnkofficial29@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      
+      // Try to open mailto
+      window.location.href = mailtoUrl;
+      
+      setTimeout(() => {
+        hideProgress();
+        
+        // Show success message
+        const successMsg = document.getElementById('successMsg');
+        const successText = document.getElementById('successText');
+        successText.textContent = 'Email client opened! Please send the message from your email app.';
+        successMsg.classList.add('show');
+        
+        showNotification('Email client opened successfully! Please send your message.', 'success', 6000);
+        
+      }, 500);
+      
+    } catch (error) {
+      hideProgress();
+      showNotification('Could not open email client. Please copy our email: lnkofficial29@gmail.com', 'error');
+      console.error('Email error:', error);
+    } finally {
+      isFormSubmitting = false;
+    }
+  }
+  
+  function clearForm() {
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactSubject').selectedIndex = 0;
+    document.getElementById('contactMsg').value = '';
+    document.getElementById('successMsg').classList.remove('show');
+    updateCharCount();
+    showNotification('Form cleared successfully', 'info', 2000);
+  }
+  
+  function updateCharCount() {
+    const textarea = document.getElementById('contactMsg');
+    const charCount = document.getElementById('charCount');
+    const count = textarea.value.length;
+    charCount.textContent = count;
+    
+    // Change color if approaching limit
+    if (count > 450) {
+      charCount.style.color = '#ef4444';
+    } else if (count > 350) {
+      charCount.style.color = '#f59e0b';
+    } else {
+      charCount.style.color = 'var(--muted)';
+    }
+  }
+
+  // Sheen effect on social buttons
+  document.addEventListener('pointermove', (e) => {
+    document.querySelectorAll('.btn-3d').forEach(btn => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width * 100;
+      btn.style.setProperty('--mx', x + '%');
+    });
+  });
+
+  // Fixed AI Chat Controls
+  const chat = document.getElementById('chatPanel');
+  
+  // Fix AI chat opening
+  document.getElementById('openAI').addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    console.log('Opening AI chat...');
+    
+    if (chat) {
+      chat.classList.add('open');
+      
+      // Focus on input after a short delay
+      setTimeout(() => {
+        const userInput = document.getElementById('userInput');
+        if (userInput) {
+          userInput.focus();
+        }
+      }, 100);
+      
+      showNotification('LNK AI Support is now ready!', 'info', 2000);
+    } else {
+      console.error('Chat panel not found');
+      showNotification('AI chat could not be opened. Please refresh the page.', 'error');
+    }
+  });
+  
+  // Fix AI chat closing
+  document.getElementById('closeChat').addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    console.log('Closing AI chat...');
+    
+    if (chat) {
+      chat.classList.remove('open');
+    }
+  });
+
+  // Close chat on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (chat && chat.classList.contains('open')) {
+        chat.classList.remove('open');
+      }
+    }
+  });
+
+  // Enhanced AI Chat Logic - Fixed version
+  const API_KEY = "AIzaSyBI5aNvDaTif8Bm30f6F2FPkn8kdz56d0I";
+  let messages, input, sendBtn;
+  
+  // Initialize chat elements
+  function initializeChatElements() {
+    messages = document.getElementById('messages');
+    input = document.getElementById('userInput');
+    sendBtn = document.getElementById('sendBtn');
+    
+    if (!messages || !input || !sendBtn) {
+      console.error('Chat elements not found');
+      return false;
+    }
+    
+    console.log('Chat elements initialized successfully');
+    return true;
+  }
+
+  function addMsg(text, who = 'ai') {
+    if (!messages) {
+      console.error('Messages container not found');
+      return;
+    }
+    
+    const el = document.createElement('div');
+    el.className = 'msg ' + (who === 'me' ? 'me' : 'ai');
+    
+    if (who === 'ai') {
+      // Enhanced AI message formatting
+      const content = document.createElement('div');
+      content.className = 'msg-content';
+      
+      // Enhanced text formatting with better bold support
+      let formattedText = text
+        // Bold text with **text**
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        // Italic text with *text*
+        .replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>')
+        // Code text with `text`
+        .replace(/`([^`]+)`/g, '<code style="background: rgba(124,58,237,0.2); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-weight: 600;">$1</code>')
+        // Line breaks
+        .replace(/\n/g, '<br>');
+      
+      content.innerHTML = formattedText;
+      el.appendChild(content);
+    } else {
+      el.textContent = text;
+    }
+    
+    messages.appendChild(el);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  // Enhanced typing indicator
+  function addTypingIndicator() {
+    if (!messages) return null;
+    
+    const el = document.createElement('div');
+    el.className = 'msg ai ai-typing';
+    el.innerHTML = `
+      <div class="typing-indicator">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+      <span style="margin-left: 8px; font-style: italic; opacity: 0.8;">AI is thinking...</span>
+    `;
+    messages.appendChild(el);
+    messages.scrollTop = messages.scrollHeight;
+    return el;
+  }
+
+  function isMatch(text, patterns) {
+    const t = text.toLowerCase();
+    return patterns.some(p => t.includes(p));
+  }
+
+  async function askModel(prompt) {
+    // Enhanced custom responses for LNK-related questions
+    if (isMatch(prompt, ['who is you', 'who are you', 'who r u', 'oya kawda', 'what are you'])) {
+      return "I am **LNK AI Support**, created by *LNK Company* to help you with questions about our services and products. I'm here 24/7 to assist you!";
+    }
+    if (isMatch(prompt, ['who is your owner', 'kawda owner', 'oyaage owner eka', 'owner kawda', 'founder', 'creator', 'who created lnk'])) {
+      return "**Lakindu Nimsara** is the founder and owner of *LNK Company*, established in 2021. He's the visionary behind all our innovative products!";
+    }
+    if (isMatch(prompt, ['lnk app', 'download app', 'mobile app', 'android app', 'ai app'])) {
+      return "You can download the **LNK AI App** for Android from our Google Drive link above. It offers smart AI experiences with user-friendly design and cutting-edge features!";
+    }
+    if (isMatch(prompt, ['contact', 'email', 'reach', 'get in touch', 'support'])) {
+      return "You can contact us through the **contact form** on this page, or email us directly at `lnkofficial29@gmail.com`. We respond within 24 hours!";
+    }
+    if (isMatch(prompt, ['services', 'what do you do', 'products', 'offerings'])) {
+      return "**LNK Official** offers *digital innovation solutions*, including AI applications, technology consulting, and creative digital services. Our main product is the LNK AI App!";
+    }
+    if (isMatch(prompt, ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good evening'])) {
+      return "Hello! Welcome to **LNK Official**! I'm your *AI assistant* ready to help you with any questions about our services, products, or anything else you'd like to know!";
+    }
+
+    // Call Gemini API for other questions
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ 
+            parts: [{ 
+              text: `You are LNK AI Support, a helpful assistant for LNK Official company. LNK Official was founded by Lakindu Nimsara in 2021 and focuses on digital innovation and AI solutions. Answer helpfully and use **bold** for emphasis and *italics* for company names. Question: ${prompt}` 
+            }]
+          }]
+        })
+      });
+      
+      if (!res.ok) {
+        throw new Error(`API Error: ${res.status}`);
+      }
+      
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "I'm having trouble understanding. Could you rephrase your question?";
+      return reply;
+    } catch (e) {
+      console.error('API Error:', e);
+      return "I'm currently experiencing technical difficulties. Please try again in a moment or contact us directly via email at `lnkofficial29@gmail.com`.";
+    }
+  }
+
+  async function handleSend() {
+    if (!input || !sendBtn || !messages) {
+      console.error('Chat elements not initialized');
+      showNotification('AI chat is not properly loaded. Please refresh the page.', 'error');
+      return;
+    }
+    
+    const text = input.value.trim();
+    if (!text) return;
+    
+    // Disable input while processing
+    input.disabled = true;
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = '<div class="smart-loading"><div class="spinner"></div></div>';
+    
+    addMsg(text, 'me');
+    input.value = '';
+    
+    // Show enhanced typing indicator
+    const typingEl = addTypingIndicator();
+    
+    try {
+      const reply = await askModel(text);
+      if (typingEl) typingEl.remove();
+      addMsg(reply, 'ai');
+    } catch (error) {
+      if (typingEl) typingEl.remove();
+      addMsg("**Sorry, I encountered an error.** Please try again or contact us directly via email.", 'ai');
+      console.error('AI Error:', error);
+    }
+    
+    // Re-enable input
+    input.disabled = false;
+    sendBtn.disabled = false;
+    sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+    if (input) input.focus();
+  }
+
+  // Initialize AI chat event listeners
+  function setupChatEventListeners() {
+    if (!initializeChatElements()) {
+      console.error('Failed to initialize chat elements');
+      return;
+    }
+    
+    // Send button click event
+    sendBtn.addEventListener('click', handleSend);
+    
+    // Enter key to send
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { 
+        e.preventDefault(); 
+        handleSend(); 
+      }
+    });
+    
+    console.log('AI chat event listeners setup complete');
+  }
+
+  // Character counter for contact form
+  document.getElementById('contactMsg').addEventListener('input', updateCharCount);
+
+  // Initialize everything when page loads
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('🚀 Initializing LNK Official Website...');
+    
+    // Initialize basic features
+    updateCharCount();
+    
+    // Initialize AI chat with delay to ensure DOM is ready
+    setTimeout(() => {
+      setupChatEventListeners();
+    }, 500);
+    
+    // Test AI button functionality
+    const aiButton = document.getElementById('openAI');
+    const chatPanel = document.getElementById('chatPanel');
+    
+    if (aiButton && chatPanel) {
+      console.log('✅ AI chat elements found');
+    } else {
+      console.error('❌ AI chat elements missing:', { aiButton, chatPanel });
+    }
+    
+    // Show welcome message after a delay
+    setTimeout(() => {
+      showNotification('Welcome to LNK Official! Feel free to contact us or chat with our AI support.', 'info', 4000);
+    }, 2000);
+    
+    console.log('🚀 LNK Official Website Enhanced - All systems ready!');
+  });
+
+  // Prevent zoom on input focus (iOS)
+  const inputs = document.querySelectorAll('input, textarea, select');
+  inputs.forEach(input => {
+    input.addEventListener('focus', function() {
+      if (window.innerWidth <= 768) {
+        document.querySelector('meta[name=viewport]').setAttribute('content', 
+          'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0');
+      }
+    });
+    
+    input.addEventListener('blur', function() {
+      if (window.innerWidth <= 768) {
+        document.querySelector('meta[name=viewport]').setAttribute('content', 
+          'width=device-width, initial-scale=1');
+      }
+    });
+  });
+
+  // Add CSS animation keyframes
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes progressShine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+</body>
+</html>
